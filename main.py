@@ -62,6 +62,9 @@ def run():
     if digest(target) != expected:
         print("error: copied file failed its SHA-256 check", file=sys.stderr)
         return 1
+    if target.stat().st_size != SOURCE.stat().st_size:
+        print("error: copied file size does not match the source", file=sys.stderr)
+        return 1
     print("wrote %s (%d bytes, sha256 %s)" % (target, target.stat().st_size, expected[:12]))
     return 0
 
